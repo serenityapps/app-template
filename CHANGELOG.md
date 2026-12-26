@@ -5,7 +5,12 @@ All notable changes to this app are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- Core's shell on kit `b35daa8` (PLATFORM §6, §7.5): `SerenityShell` (Settings → Appearance, core's strings), the Settings gear on the home screen opening core's Settings, the supporter card slot below the counter (idle after 2 s with no tap), `SupporterController` on `InAppPurchaseSupporterStore` (product `org.serenityapps.example.supporter`; a fake in tests and the integration test), `UsageTracker` started in `main.dart`.
+
 ### Changed
+- `serenity_tool sync --kit b35daa8`: managed `app.yml` on workflows `95c2446` (build-android size, permission, exported-component and forbidden-native checks; emulator integration tests).
+- Imports in `lib/` are `package:` imports (very_good_analysis `always_use_package_imports`, ahead of the managed `analysis_options.yaml` that includes it).
 - Rebuilt on kit `caaff50` per PLATFORM §6 (PLT-14a): ENGINEERING §3 layout, sample home screen with view model, command and repository, en/pt/es strings, extended `serenity.yaml`, managed files from `serenity_tool sync`, store skeleton and docs.
 
 ### Removed
