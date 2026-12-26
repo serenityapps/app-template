@@ -1,0 +1,9 @@
+# The app's contract with the platform: read by serenity_tool check, policy and sync (roadmap specs/PLATFORM.md §6).
+# `serenity_tool new-app` rewrites id and the names when a new app is made from this template.
+kind: template
+id: org.serenityapps.example
+network: false
+haptics: false
+locales: [en, pt, es]
+permissions: {android: [], ios: []}
+capabilities: []
