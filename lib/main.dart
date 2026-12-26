@@ -4,24 +4,47 @@ import 'package:flutter/widgets.dart';
 import 'package:serenity_core/serenity_core.dart';
 import 'package:serenity_ui/serenity_ui.dart';
 
-void main() {
-  // TODO(app): back this with shared_preferences once app-core v0.2 ships it.
-  final controller = SupportPromptController(MemoryKeyValueStore());
-  runApp(TemplateApp(controller: controller));
+/// Key prefix for this app's preferences: the last segment of the
+/// `serenity.yaml` id. `serenity_tool new-app` renames it.
+const appKey = 'example';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  const clock = SystemClock();
+  final stores = await KeyValueStoreOpener(now: clock.now).open();
+  switch (stores) {
+    case Ok(:final value):
+      final prefs = Prefs(appKey: appKey, stores: value);
+      runApp(
+        TemplateApp(controller: SupportPromptController(prefs), clock: clock),
+      );
+    case Error(:final error):
+      Log.error('Preferences could not be opened', error);
+  }
 }
 
 /// Root of the app. Rename `TemplateApp` and the title on first use.
 class TemplateApp extends StatefulWidget {
-  const TemplateApp({super.key, required this.controller});
+  const TemplateApp({
+    super.key,
+    required this.controller,
+    this.clock = const SystemClock(),
+  });
 
   final SupportPromptController controller;
+
+  /// Time source for usage tracking and the notice check (fake in tests).
+  final Clock clock;
 
   @override
   State<TemplateApp> createState() => _TemplateAppState();
 }
 
 class _TemplateAppState extends State<TemplateApp> {
-  late final UsageTracker _tracker = UsageTracker(widget.controller);
+  late final UsageTracker _tracker = UsageTracker(
+    widget.controller,
+    clock: widget.clock,
+  );
   Timer? _timer;
   bool _showNotice = false;
 
@@ -29,7 +52,10 @@ class _TemplateAppState extends State<TemplateApp> {
   void initState() {
     super.initState();
     _tracker.start();
-    _timer = Timer.periodic(const Duration(seconds: 30), (_) => _check());
+    _timer = widget.clock.periodic(
+      const Duration(seconds: 30),
+      (_) => unawaited(_check()),
+    );
   }
 
   Future<void> _check() async {

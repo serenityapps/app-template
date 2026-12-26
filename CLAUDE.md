@@ -6,7 +6,8 @@ tracking-free, account-free utility apps.
 ## Non-negotiable rules
 - No analytics, ads, crash reporting, or any SDK that collects data. No network calls.
 - Request no permission the feature does not strictly need.
-- UI uses only components from `serenityapps/design-system` . No Material widgets in app code.
+- UI uses only components from `serenity_ui` (serenityapps/kit, every `serenity_*` dependency at one kit SHA). No Material widgets in app code.
+- `dart run serenity_tool check` passes before a PR.
 - Every user-facing string lives in `l10n/*.arb`. Never hard-code text.
 - Every interactive widget has a semantic label; a11y guideline tests must pass.
 - Every change ships with tests. Logic coverage stays at 90% or more.
