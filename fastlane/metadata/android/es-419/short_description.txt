@@ -1,0 +1,1 @@
+Una app de ejemplo: un contador, guardado en tu teléfono.

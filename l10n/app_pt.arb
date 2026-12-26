@@ -1,0 +1,9 @@
+{
+  "@@locale": "pt",
+  "appTitle": "Exemplo",
+  "homeCount": "{count, plural, =0{Nada contado ainda} =1{1 toque} other{{count} toques}}",
+  "homeAdd": "Adicionar um",
+  "homeReset": "Zerar",
+  "homeSaveFailed": "Não foi possível salvar a contagem.",
+  "homeTryAgain": "Tente de novo."
+}

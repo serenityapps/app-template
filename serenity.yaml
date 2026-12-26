@@ -1,9 +1,31 @@
 # The app's contract with the platform: read by serenity_tool check, policy and sync (roadmap specs/PLATFORM.md §6).
-# `serenity_tool new-app` rewrites id and the names when a new app is made from this template.
+# `serenity_tool new-app` rewrites id and the names when a new app is made from this template. Keys left at their
+# defaults are listed so a new app sees every switch; only what an app changes needs editing.
 kind: template
 id: org.serenityapps.example
-network: false
-haptics: false
+network: false            # true only with a policy.yaml network_apps entry (SEC-33); ANTI-FEATURES 19
+haptics: false            # true → core's Settings shows the Haptics row; false → no row, Haptics calls do nothing
 locales: [en, pt, es]
-permissions: {android: [], ios: []}
-capabilities: []
+size_budget_kb: {apk_arm64: 9000}
+permissions:              # only permissions NOT derived from other keys (§6 table)
+  android: []
+  ios: []
+capabilities: []          # kit packages added on sync, e.g. [camera, barcode, permissions, time, text]
+android:
+  foreground_services: [] # mediaPlayback | microphone | health
+  exact_alarm: none       # none | schedule | use
+  tiles: []
+  components: []
+  remove: {permissions: [], components: []}
+ios:
+  background_modes: []
+  app_group: null
+  time_sensitive: false
+audio: {background: false, speech: false}
+notify: {system_changes: false}
+files: {incoming: [], open_with: []}
+backup: {exclude: []}
+homewidget: {android: [], ios: []}
+tests: {runner: flutter, system_events: false, android_unit: false}
+supporter: {card: true}   # false → no unrequested supporter card, Settings rows only (§7.5 e)
+app_lock: false

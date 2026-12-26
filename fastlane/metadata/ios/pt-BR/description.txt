@@ -1,0 +1,7 @@
+Toque para contar, toque em Zerar para recomeçar. A contagem fica no seu celular.
+
+Parte do serenityapps:
+• Código aberto: o código é público em https://github.com/serenityapps/app-template
+• Sem rastreamento de dados: sem análises, sem conta, funciona offline
+• Sem anúncios
+• Compras opcionais: uma contribuição única de apoio que não desbloqueia nada

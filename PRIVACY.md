@@ -1,13 +1,17 @@
 # Privacy policy
 
-This app does not collect, store on any server, share or sell any personal or
-usage data. The app has no analytics, advertising or crash-reporting SDK and
-makes no network requests of its own.
+This app collects no data. It has no analytics, advertising, crash-reporting
+or tracking SDK, no account, and makes no network requests of its own.
 
-Your settings (such as favorites and theme) stay on your device and are
-removed when you uninstall the app.
+What you enter and your settings stay on your device. Your settings can be
+part of your phone's own backup (Google or iCloud), which you control; they
+are removed from the device when you uninstall the app.
 
-The optional in-app purchase is processed by Apple or Google under their own
-privacy policies; this app only learns whether the purchase succeeded.
+The optional one-time purchase is handled by Google Play or the App Store
+under their own privacy policies; this app only learns whether you are a
+supporter.
+
+Settings → Help and about → Diagnostics keeps recent app messages in memory
+on the device. Nothing is sent; you can copy them yourself for a bug report.
 
 Questions: open an issue at https://github.com/serenityapps/<app>/issues
