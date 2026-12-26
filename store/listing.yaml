@@ -1,0 +1,25 @@
+# Store listing (PLATFORM §7.6). `serenity_tool store` checks lengths and titles and writes fastlane/ and
+# store/review-note.md; `check` fails while they differ. Replace the placeholder text when the app is made.
+stores: [play, appstore]
+review_line: "Example counts taps fully offline and asks for no permission."
+en:
+  title: "Example"
+  subtitle: "A sample serenityapps app"
+  short: "A sample app: one counter, kept on your phone."
+  keywords: "sample,counter,template"
+  full: |
+    Tap to count, tap Reset to start over. The count stays on your phone.
+pt:
+  title: "Exemplo"
+  subtitle: "Um app serenityapps de exemplo"
+  short: "Um app de exemplo: um contador, guardado no seu celular."
+  keywords: "exemplo,contador,modelo"
+  full: |
+    Toque para contar, toque em Zerar para recomeçar. A contagem fica no seu celular.
+es:
+  title: "Ejemplo"
+  subtitle: "App serenityapps de ejemplo"
+  short: "Una app de ejemplo: un contador, guardado en tu teléfono."
+  keywords: "ejemplo,contador,plantilla"
+  full: |
+    Toca para contar, toca Reiniciar para empezar de nuevo. El conteo se queda en tu teléfono.

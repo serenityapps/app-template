@@ -10,6 +10,7 @@ analyzer:
     - build/**
     - android/**
     - ios/**
+    - lib/l10n/**
 
 linter:
   rules:

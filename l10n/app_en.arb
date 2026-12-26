@@ -1,0 +1,33 @@
+{
+  "@@locale": "en",
+  "appTitle": "Example",
+  "@appTitle": {
+    "description": "The app's name, shown as the title of the home screen. `serenity_tool new-app` replaces it."
+  },
+  "homeCount": "{count, plural, =0{Nothing counted yet} =1{1 tap} other{{count} taps}}",
+  "@homeCount": {
+    "description": "The sample counter on the home screen.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "homeAdd": "Add one",
+  "@homeAdd": {
+    "description": "Button that adds one to the sample counter."
+  },
+  "homeReset": "Reset",
+  "@homeReset": {
+    "description": "Button that sets the sample counter back to zero."
+  },
+  "homeSaveFailed": "Couldn’t save the count.",
+  "@homeSaveFailed": {
+    "description": "Cause line shown when the counter could not be saved."
+  },
+  "homeTryAgain": "Try again.",
+  "@homeTryAgain": {
+    "description": "Next step after a failed save."
+  }
+}
