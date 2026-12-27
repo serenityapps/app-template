@@ -6,8 +6,8 @@ import 'package:flutter/widgets.dart';
 import 'package:serenity_core/serenity_core.dart';
 
 /// Composition root only (ENGINEERING §3): opens storage, builds
-/// [AppDependencies] with the real supporter store, starts usage tracking
-/// and runs the app.
+/// [AppDependencies] (core's no-store supporter store: the template sells
+/// nothing), starts usage tracking and runs the app.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   installErrorHandlers();
@@ -18,7 +18,6 @@ Future<void> main() async {
       final dependencies = AppDependencies.create(
         prefs: Prefs(appKey: appKey, stores: value),
         clock: clock,
-        store: InAppPurchaseSupporterStore(appId: appId),
       );
       unawaited(dependencies.usage.start());
       runApp(ExampleApp(dependencies: dependencies));

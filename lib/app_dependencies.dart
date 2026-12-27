@@ -36,12 +36,16 @@ final class AppDependencies {
     required this.usage,
   });
 
-  /// The real dependencies over the app's [prefs]; [store] is
-  /// `InAppPurchaseSupporterStore` in the app and a fake in tests.
+  /// The real dependencies over the app's [prefs]. [store] defaults to core's
+  /// [NoStoreSupporterStore]: the app sells nothing, so no supporter card and
+  /// a calm Support and rate screen (PLATFORM §7.5). An app that sells the
+  /// supporter purchase opts in with `serenity_billing` and passes its
+  /// `InAppPurchaseSupporterStore(appId: appId)` from `main.dart` (README,
+  /// "Selling the supporter purchase"); tests pass a fake.
   factory AppDependencies.create({
     required Prefs prefs,
     required Clock clock,
-    required SupporterStore store,
+    SupporterStore store = const NoStoreSupporterStore(),
     SafeLauncher? launcher,
     ClipboardService? clipboard,
     bool cardEnabled = supporterCard,

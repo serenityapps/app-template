@@ -10,7 +10,7 @@
 - Tracking: no (`NSPrivacyTracking` false in `PrivacyInfo.xcprivacy`).
 
 ## Content rating
-- No user-generated content, no ads, no purchases beyond the optional one-time supporter purchase.
+- No user-generated content, no ads, no purchases (the template sells nothing; an app that opts into `serenity_billing` has one optional one-time supporter purchase and re-does Data safety: Google Play's billing library sends diagnostics to Google, the app itself collects nothing).
 
 ## Permissions
 | Permission | Why | From |
