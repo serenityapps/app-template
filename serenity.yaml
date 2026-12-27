@@ -6,7 +6,9 @@ id: org.serenityapps.example
 network: false            # true only with a policy.yaml network_apps entry (SEC-33); ANTI-FEATURES 19
 haptics: false            # true → core's Settings shows the Haptics row; false → no row, Haptics calls do nothing
 locales: [en, pt, es]
-size_budget_kb: {apk_arm64: 9000}
+# arm64-v8a release APK: 14,727 KB measured on 2026-12-27 (build-android, kit 3437da9, no store library) + 10 %
+# (the spec rule: measured + 10 %); a new app re-measures its own. build-android fails above it.
+size_budget_kb: {apk_arm64: 16200}
 permissions:              # only permissions NOT derived from other keys (§6 table)
   android: []
   ios: []

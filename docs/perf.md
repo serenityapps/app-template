@@ -7,3 +7,4 @@ Budgets (ENGINEERING, `serenity.yaml`):
 
 | Date | Build | APK arm64 KB | Cold start | Notes |
 | --- | --- | --- | --- | --- |
+| 2026-12-27 | PR #4 CI, kit 3437da9 | 14,727 | not measured (protocol) | no store library; budget set to measured + 10 % (16,200) |
