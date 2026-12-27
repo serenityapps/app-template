@@ -1,18 +1,12 @@
+import 'package:app_template/app_dependencies.dart';
+import 'package:app_template/l10n/app_localizations.dart';
+import 'package:app_template/routing/routes.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:serenity_core/serenity_core.dart';
-import 'package:serenity_ui/serenity_ui.dart';
 
-import 'app_dependencies.dart';
-import 'l10n/app_localizations.dart';
-import 'routing/routes.dart';
-
-/// The app's root: [SerenityApp] with the app's strings in en, pt and es and
+/// The app's root: core's [SerenityShell] (Settings → Appearance, core's
+/// strings, the Back label) with the app's strings in en, pt and es and
 /// [AppDependencies] in an [AppScope]. Rename `ExampleApp` on first use.
-///
-/// PLT-13 (kit PRs #24, #25) adds core's `SerenityShell`, the Settings gear and
-/// `SupportPromptSlot`; the template wires them in the kit bump after those
-/// land.
 class ExampleApp extends StatelessWidget {
   const ExampleApp({super.key, required this.dependencies, this.locale});
 
@@ -24,14 +18,11 @@ class ExampleApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => AppScope<AppDependencies>(
     dependencies: dependencies,
-    child: SerenityApp(
+    child: SerenityShell(
       title: 'Example',
+      appearance: dependencies.appearance,
       locale: locale,
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ],
-      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: const [AppLocalizations.delegate],
       home: Routes.home(),
     ),
   );

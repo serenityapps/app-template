@@ -4,4 +4,3 @@ Part of serenityapps:
 • Open source: the code is public at https://github.com/serenityapps/app-template
 • No data tracking: no analytics, no account, works offline
 • Ad free
-• Purchases optional: a one-time supporter tip that unlocks nothing

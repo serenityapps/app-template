@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:serenity_core/serenity_core.dart';
+import 'package:serenity_core/testing.dart';
 
 /// Runs on a device or emulator (integration-test.yml): real storage, real
 /// app. Each feature item adds the integration test for its own ACs here.
@@ -18,7 +19,13 @@ void main() {
         appKey: appKey,
         stores: (stores as Ok<KeyValueStores>).value,
       );
-      return AppDependencies.create(prefs: prefs, clock: clock);
+      // The real store needs a Play or App Store account; the fake has a
+      // price, so the Settings rows and the card can be reached.
+      return AppDependencies.create(
+        prefs: prefs,
+        clock: clock,
+        store: FakeSupporterStore(),
+      );
     }
 
     final first = await open();
@@ -35,6 +42,14 @@ void main() {
     await tester.pumpWidget(
       ExampleApp(dependencies: await open(), locale: const Locale('en')),
     );
+    await tester.pumpAndSettle();
+    expect(find.text('1 tap'), findsOneWidget);
+
+    // The gear opens core's Settings; its Back button returns.
+    await tester.tap(find.bySemanticsLabel('Settings'));
+    await tester.pumpAndSettle();
+    expect(find.text('Support and rate'), findsOneWidget);
+    await tester.tap(find.bySemanticsLabel('Back'));
     await tester.pumpAndSettle();
     expect(find.text('1 tap'), findsOneWidget);
   });

@@ -16,12 +16,12 @@ dependencies:
   serenity_core:
     git:
       url: https://github.com/serenityapps/kit
-      ref: caaff5072d9711207e756708640673fc8afae074 # kit 0.3.0
+      ref: a0057c9ea7ae1daebef463472f94a740f70c98f3 # kit 0.3.0
       path: packages/serenity_core
   serenity_ui:
     git:
       url: https://github.com/serenityapps/kit
-      ref: caaff5072d9711207e756708640673fc8afae074 # kit 0.3.0
+      ref: a0057c9ea7ae1daebef463472f94a740f70c98f3 # kit 0.3.0
       path: packages/serenity_ui
 
 dev_dependencies:
@@ -32,13 +32,14 @@ dev_dependencies:
   serenity_test:
     git:
       url: https://github.com/serenityapps/kit
-      ref: caaff5072d9711207e756708640673fc8afae074 # kit 0.3.0
+      ref: a0057c9ea7ae1daebef463472f94a740f70c98f3 # kit 0.3.0
       path: packages/serenity_test
   serenity_tool:
     git:
       url: https://github.com/serenityapps/kit
-      ref: caaff5072d9711207e756708640673fc8afae074 # kit 0.3.0
+      ref: a0057c9ea7ae1daebef463472f94a740f70c98f3 # kit 0.3.0
       path: packages/serenity_tool
+  very_good_analysis: ^10.3.0
 
 flutter:
   generate: true

@@ -7,6 +7,7 @@ What you enter and your settings stay on your device. Your settings can be
 part of your phone's own backup (Google or iCloud), which you control; they
 are removed from the device when you uninstall the app.
 
+<!-- Only for an app that sells the supporter purchase (serenity_billing); delete otherwise: -->
 The optional one-time purchase is handled by Google Play or the App Store
 under their own privacy policies; this app only learns whether you are a
 supporter.
